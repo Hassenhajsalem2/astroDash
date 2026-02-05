@@ -1,10 +1,26 @@
-# Astro Starter Kit: Minimal
+# Astro Admin Dashboard
 
-```sh
-npm create astro@latest -- --template minimal
-```
+## 🚀 How to Publish
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Option 1: GitHub Pages (Recommended)
+This project is configured to deploy automatically to GitHub Pages.
+
+1. Create a new repository on GitHub.
+2. Push your code:
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+   git branch -M main
+   git push -u origin main
+   ```
+3. Go to your repository settings -> **Pages**.
+4. Set the **Source** to "GitHub Actions".
+5. The dashboard will be live at `https://YOUR_USERNAME.github.io/YOUR_REPO_NAME/`.
+
+### Option 2: Vercel / Netlify
+1. Create an account on [Vercel](https://vercel.com) or [Netlify](https://netlify.com).
+2. Connect your GitHub repository.
+3. The settings should be detected automatically (`npm run build`, output: `dist`).
+4. Click **Deploy**.
 
 ## 🚀 Project Structure
 
@@ -14,16 +30,12 @@ Inside of your Astro project, you'll see the following folders and files:
 /
 ├── public/
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/
+│   ├── layouts/
+│   ├── pages/
+│   └── styles/
 └── package.json
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
 
 ## 🧞 Commands
 
@@ -35,9 +47,3 @@ All commands are run from the root of the project, from a terminal:
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
