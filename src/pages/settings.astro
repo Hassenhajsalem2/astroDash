@@ -1,0 +1,91 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { User, Bell, Lock, Globe } from 'lucide-react';
+---
+
+<DashboardLayout title="Settings - Admin Dashboard">
+  <div class="space-y-6 max-w-4xl mx-auto">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Settings</h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">Manage your account preferences and system settings.</p>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden animate-fade-in">
+        <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex items-center gap-4">
+            <div class="p-3 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 rounded-xl">
+                 <User className="w-6 h-6" />
+            </div>
+            <div>
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">Profile Information</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Update your photo and personal details.</p>
+            </div>
+        </div>
+        <div class="p-6 space-y-6">
+            <div class="flex items-center gap-6">
+                <img src="https://i.pravatar.cc/150?u=admin" alt="Profile" class="w-20 h-20 rounded-full border-4 border-indigo-50 dark:border-gray-700" />
+                <div>
+                    <button class="px-4 py-2 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors text-gray-700 dark:text-white">
+                        Change Photo
+                    </button>
+                    <p class="text-xs text-gray-400 mt-2">JPG, GIF or PNG. Max size of 800K</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name</label>
+                    <input type="text" value="Admin" class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all dark:text-white" />
+                </div>
+                <div>
+                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name</label>
+                    <input type="text" value="User" class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all dark:text-white" />
+                </div>
+                 <div class="md:col-span-2">
+                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
+                    <input type="email" value="admin@example.com" class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none transition-all dark:text-white" />
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <button class="px-6 py-2 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-200 dark:shadow-indigo-900/20">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+     <!-- Notifications Section -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden animate-fade-in delay-100">
+        <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex items-center gap-4">
+             <div class="p-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-xl">
+                 <Bell className="w-6 h-6" />
+            </div>
+            <div>
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white">Notifications</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Manage how you receive notifications.</p>
+            </div>
+        </div>
+        <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between py-2">
+                <div>
+                    <h3 class="font-medium text-gray-900 dark:text-white">Email Notifications</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Receive emails about new orders.</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" value="" class="sr-only peer" checked>
+                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
+                </label>
+            </div>
+            <div class="flex items-center justify-between py-2 border-t border-gray-100 dark:border-gray-700">
+                <div>
+                    <h3 class="font-medium text-gray-900 dark:text-white">Push Notifications</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Receive push notifications for new users.</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" value="" class="sr-only peer">
+                     <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-indigo-600"></div>
+                </label>
+            </div>
+        </div>
+    </div>
+  </div>
+</DashboardLayout>

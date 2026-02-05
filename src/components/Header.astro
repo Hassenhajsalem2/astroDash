@@ -1,0 +1,50 @@
+---
+import { Search, Bell, Menu } from 'lucide-react';
+---
+
+<header class="h-16 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md sticky top-0 z-30 border-b border-gray-200 dark:border-gray-800 px-4 sm:px-6 lg:px-8 flex items-center justify-between transition-all duration-300">
+    <div class="flex items-center gap-4 flex-1">
+        <button id="menu-btn" class="lg:hidden p-2 -ml-2 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 rounded-lg">
+            <Menu className="w-6 h-6" />
+        </button>
+        <div class="relative hidden sm:block w-full max-w-md">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input 
+                type="text" 
+                placeholder="Search..." 
+                class="pl-10 pr-4 py-2 bg-gray-100 dark:bg-gray-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-indigo-500/20 w-full transition-all text-gray-900 dark:text-white placeholder-gray-500"
+            />
+        </div>
+    </div>
+
+    <div class="flex items-center gap-3 sm:gap-4">
+        <div class="sm:hidden">
+             <button class="p-2 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 rounded-full transition-colors">
+                <Search className="w-5 h-5" />
+            </button>
+        </div>
+
+        <button class="relative p-2 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 rounded-full transition-colors">
+            <Bell className="w-5 h-5" />
+            <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-gray-900"></span>
+        </button>
+        
+        <div class="h-8 w-px bg-gray-200 dark:bg-gray-700 mx-1 hidden sm:block"></div>
+        
+        <button class="flex items-center gap-3 pl-2 pr-1 py-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+            <img src="https://i.pravatar.cc/150?u=admin" alt="User" class="w-8 h-8 rounded-full object-cover border border-gray-200 dark:border-gray-700 shadow-sm" />
+            <div class="hidden md:block text-left mr-2">
+                 <p class="text-sm font-semibold text-gray-700 dark:text-gray-200 leading-none">Admin User</p>
+                 <p class="text-xs text-gray-500 dark:text-gray-400 leading-none mt-1">admin@example.com</p>
+            </div>
+        </button>
+    </div>
+</header>
+
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    menuBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.dispatchEvent(new CustomEvent('toggle-sidebar'));
+    });
+</script>

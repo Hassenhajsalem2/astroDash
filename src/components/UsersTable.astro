@@ -1,0 +1,71 @@
+---
+import { MoreHorizontal } from 'lucide-react';
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  status: string;
+  avatar: string;
+  joined: string;
+}
+
+interface Props {
+  users: User[];
+}
+
+const { users } = Astro.props;
+
+const statusStyles: Record<string, string> = {
+  Active: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+  Inactive: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300',
+  Pending: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+};
+---
+
+<div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800">
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="text-xs uppercase text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+        <th class="py-4 px-6 font-semibold">User</th>
+        <th class="py-4 px-6 font-semibold">Role</th>
+        <th class="py-4 px-6 font-semibold">Status</th>
+        <th class="py-4 px-6 font-semibold">Joined</th>
+        <th class="py-4 px-6 font-semibold text-right">Action</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+      {users.map((user) => (
+        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors duration-150 group">
+          <td class="py-4 px-6">
+            <div class="flex items-center gap-3">
+              <img src={user.avatar} alt={user.name} class="w-10 h-10 rounded-full object-cover border-2 border-white dark:border-gray-700 shadow-sm" />
+              <div>
+                <p class="text-sm font-medium text-gray-900 dark:text-white">{user.name}</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">{user.email}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-4 px-6">
+            <span class="text-sm text-gray-600 dark:text-gray-300">{user.role}</span>
+          </td>
+          <td class="py-4 px-6">
+            <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusStyles[user.status] || 'bg-gray-100 text-gray-800'}`}>
+              <span class={`w-1.5 h-1.5 mr-1.5 rounded-full ${user.status === 'Active' ? 'bg-green-500' : user.status === 'Pending' ? 'bg-yellow-500' : 'bg-gray-500'}`}></span>
+              {user.status}
+            </span>
+          </td>
+          <td class="py-4 px-6">
+            <span class="text-sm text-gray-500 dark:text-gray-400">{new Date(user.joined).toLocaleDateString()}</span>
+          </td>
+          <td class="py-4 px-6 text-right">
+             <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 opacity-0 group-hover:opacity-100 transition-opacity">
+                <MoreHorizontal className="w-5 h-5" />
+             </button>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

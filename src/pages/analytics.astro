@@ -1,0 +1,49 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import LineChart from '../components/LineChart.jsx';
+import DoughnutChart from '../components/DoughnutChart.jsx';
+import { trafficData, deviceData, revenueData } from '../data/mock';
+---
+
+<DashboardLayout title="Analytics - Admin Dashboard">
+  <div class="space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Analytics</h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">Detailed performance metrics and reports.</p>
+      </div>
+       <button class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">
+            Last 30 Days
+        </button>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Traffic Chart -->
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 animate-fade-in">
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6">Traffic Overview</h3>
+        <div class="h-80 w-full relative">
+          <LineChart data={trafficData} client:load />
+        </div>
+      </div>
+
+       <!-- Device Distribution -->
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 animate-fade-in delay-100">
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6">Device Distribution</h3>
+        <div class="h-80 w-full relative flex justify-center">
+            <div class="h-full w-full max-w-xs">
+                 <DoughnutChart data={deviceData} client:load />
+            </div>
+        </div>
+      </div>
+      
+       <!-- Revenue Chart (Reused) -->
+      <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 animate-fade-in delay-200">
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6">Revenue Trends</h3>
+        <div class="h-80 w-full relative">
+          <LineChart data={revenueData} client:load />
+        </div>
+      </div>
+    </div>
+  </div>
+</DashboardLayout>

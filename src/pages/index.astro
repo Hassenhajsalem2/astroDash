@@ -1,0 +1,76 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import StatCard from '../components/StatCard.astro';
+import LineChart from '../components/LineChart.jsx';
+import BarChart from '../components/BarChart.jsx';
+import UsersTable from '../components/UsersTable.astro';
+import { stats, revenueData, ordersData, recentUsers } from '../data/mock';
+import { Users, DollarSign, ShoppingCart, TrendingUp } from 'lucide-react';
+
+const iconMap: Record<string, any> = {
+  'users': Users,
+  'dollar-sign': DollarSign,
+  'shopping-cart': ShoppingCart,
+  'trending-up': TrendingUp,
+};
+---
+
+<DashboardLayout title="Overview - Admin Dashboard">
+  <div class="space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">Welcome back, here's what's happening today.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300">
+            Export Report
+        </button>
+        <button class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-200 dark:shadow-indigo-900/20">
+            Create Order
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {stats.map((stat, index) => (
+        <div class={`animate-fade-in`} style={{ animationDelay: `${index * 100}ms` }}>
+            <StatCard 
+              title={stat.title} 
+              value={stat.value} 
+              trend={stat.trend} 
+              icon={iconMap[stat.icon]} 
+              color={stat.color} 
+            />
+        </div>
+      ))}
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 animate-fade-in delay-200">
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6">Revenue Analytics</h3>
+        <div class="h-80 w-full relative">
+          <LineChart data={revenueData} client:load />
+        </div>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 animate-fade-in delay-300">
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-6">Orders by Category</h3>
+        <div class="h-80 w-full relative">
+          <BarChart data={ordersData} client:load />
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Users -->
+    <div class="space-y-4 animate-fade-in delay-300">
+        <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Recent Users</h3>
+            <a href="#" class="text-sm font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">View All</a>
+        </div>
+        <UsersTable users={recentUsers} />
+    </div>
+  </div>
+</DashboardLayout>
